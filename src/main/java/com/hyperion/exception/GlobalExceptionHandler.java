@@ -12,6 +12,20 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(TournamentNotFoundException.class)
+    public ResponseEntity<ExceptionResponse> handleTournamentNotFoundException(TournamentNotFoundException ex){
+
+        ExceptionResponse exceptionResponse = new ExceptionResponse("Tournament not found: " + ex.getMessage(), HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(exceptionResponse, exceptionResponse.getStatusCode());
+    }
+
+    @ExceptionHandler(TournamentEditException.class)
+    public ResponseEntity<ExceptionResponse> handleTournamentEditException(TournamentNotFoundException ex){
+
+        ExceptionResponse exceptionResponse = new ExceptionResponse("Error in modifying Tournament: " + ex.getMessage(), HttpStatus.CONFLICT);
+        return new ResponseEntity<>(exceptionResponse, exceptionResponse.getStatusCode());
+    }
+
     @ExceptionHandler(UsernameNotFoundException.class)
     public ResponseEntity<ExceptionResponse> handleUsernameNotFoundException(UsernameNotFoundException ex){
 
