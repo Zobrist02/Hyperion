@@ -2,6 +2,7 @@ package com.hyperion.entity;
 
 import com.hyperion.enums.FinalMatchResult;
 import com.hyperion.enums.MatchStatus;
+import com.hyperion.enums.PlayerResult;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -35,11 +36,13 @@ public class TournamentMatch {
     @JoinColumn(name = "player2_id", nullable = false)
     private User player2;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "player1_result")
-    private Integer player1Result;
+    private PlayerResult player1Result;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "player2_result")
-    private Integer player2Result;
+    private PlayerResult player2Result;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "final_result")

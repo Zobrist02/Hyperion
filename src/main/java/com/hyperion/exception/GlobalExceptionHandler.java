@@ -20,7 +20,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(TournamentEditException.class)
-    public ResponseEntity<ExceptionResponse> handleTournamentEditException(TournamentNotFoundException ex){
+    public ResponseEntity<ExceptionResponse> handleTournamentEditException(TournamentEditException ex){
 
         ExceptionResponse exceptionResponse = new ExceptionResponse("Error in modifying Tournament: " + ex.getMessage(), HttpStatus.CONFLICT);
         return new ResponseEntity<>(exceptionResponse, exceptionResponse.getStatusCode());

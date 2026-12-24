@@ -1,7 +1,6 @@
 package com.hyperion.dto;
 
 import com.hyperion.enums.Format;
-import com.hyperion.enums.Status;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

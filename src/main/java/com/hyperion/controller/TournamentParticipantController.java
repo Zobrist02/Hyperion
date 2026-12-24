@@ -5,6 +5,7 @@ import com.hyperion.dto.TournamentResponseDto;
 import com.hyperion.entity.User;
 import com.hyperion.service.TournamentParticipantService;
 import com.hyperion.service.TournamentService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/tournament")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearerAuth")
 public class TournamentParticipantController {
 
     private final TournamentParticipantService participantService;

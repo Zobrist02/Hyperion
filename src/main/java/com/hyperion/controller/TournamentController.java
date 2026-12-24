@@ -5,6 +5,7 @@ import com.hyperion.dto.TournamentEditDto;
 import com.hyperion.dto.TournamentResponseDto;
 import com.hyperion.entity.User;
 import com.hyperion.service.TournamentService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/tournament")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearerAuth")
 public class TournamentController {
 
     private final TournamentService tournamentService;
@@ -47,6 +49,16 @@ public class TournamentController {
     ) {
         return ResponseEntity.ok(
                 tournamentService.getOrganizerTournaments(organizer)
+        );
+    }
+
+    @PostMapping("/{id}/start")
+    public ResponseEntity<TournamentResponseDto> startTournament(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User organizer
+    ) {
+        return ResponseEntity.ok(
+                tournamentService.startTournament(id, organizer)
         );
     }
 }
