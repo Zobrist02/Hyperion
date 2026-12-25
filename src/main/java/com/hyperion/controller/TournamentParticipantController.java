@@ -52,6 +52,14 @@ public class TournamentParticipantController {
         return ResponseEntity.ok(participantService.getOpenTournaments());
     }
 
+    @GetMapping("/registered")
+    public ResponseEntity<List<TournamentResponseDto>> getRegisteredTournaments(
+            @AuthenticationPrincipal User player
+    ) {
+        return ResponseEntity.ok(
+                participantService.getRegisteredTournaments(player)
+        );
+    }
     @GetMapping("/{id}")
     public ResponseEntity<TournamentResponseDto> getTournament(
             @PathVariable Long id

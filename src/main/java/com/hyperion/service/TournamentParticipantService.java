@@ -85,6 +85,25 @@ public class TournamentParticipantService {
     }
 
     @Transactional(readOnly = true)
+    public List<TournamentResponseDto> getRegisteredTournaments(User player) {
+        return participantRepository
+                .findByPlayer_IdOrderByJoinedAtDesc(player.getId())
+                .stream()
+                .map(TournamentParticipant::getTournament)
+                .map(tournament -> new TournamentResponseDto(
+                        tournament.getId(),
+                        tournament.getOrganizer().getId(),
+                        tournament.getTitle(),
+                        tournament.getGame(),
+                        tournament.getMaxPlayers(),
+                        tournament.getFormat(),
+                        tournament.getCreatedAt(),
+                        tournament.getStartDate(),
+                        tournament.getStatus()
+                ))
+                .toList();
+    }
+    @Transactional(readOnly = true)
     public List<TournamentResponseDto> getOpenTournaments() {
         return tournamentRepository.findByStatus(Status.OPEN)
                 .stream()
