@@ -1,11 +1,11 @@
 :root {
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #28263d;
   background: #f4f5f8;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --navy: #19162d;
-  --cyan: #29baf2;
+  --accent: #f05279;
   --muted: #89889b;
   --line: #e8e8ef;
 }
@@ -62,7 +62,7 @@ button {
 }
 
 .brand-dot {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .workspace {
@@ -123,7 +123,7 @@ button {
 }
 
 .side-link.active .nav-icon {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .nav-icon {
@@ -236,10 +236,10 @@ button {
 }
 
 .btn-hyperion {
-  border: 1px solid var(--cyan);
+  border: 1px solid var(--accent);
   border-radius: 8px;
   color: #09263a;
-  background: var(--cyan);
+  background: var(--accent);
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -280,8 +280,8 @@ button {
 }
 
 .hero-dot {
-  background: var(--cyan);
-  box-shadow: 0 0 12px var(--cyan);
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
 }
 
 .hero h2 {
@@ -293,7 +293,7 @@ button {
 }
 
 .hero h2 span {
-  color: #5ecafa;
+  color: #ff7192;
 }
 
 .hero p {
@@ -319,7 +319,7 @@ button {
   transform: translateY(-50%) rotate(8deg);
   border: 1px solid rgba(116, 220, 255, 0.55);
   border-radius: 38px;
-  color: #8de1ff;
+  color: #ff9aaf;
   background: rgba(44, 91, 139, 0.35);
   box-shadow: 0 0 55px rgba(32, 172, 239, 0.2);
   font-size: 5rem;
@@ -526,7 +526,7 @@ button {
 }
 
 .landing-copy h1 span {
-  color: #5ecafa;
+  color: #ff7192;
 }
 
 .landing-copy p {
@@ -547,7 +547,7 @@ button {
   transform: translateY(-50%) rotate(8deg);
   border: 1px solid rgba(116, 220, 255, 0.55);
   border-radius: 48px;
-  color: #8de1ff;
+  color: #ff9aaf;
   background: rgba(44, 91, 139, 0.35);
   box-shadow: 0 0 65px rgba(32, 172, 239, 0.2);
   font-size: clamp(4rem, 8vw, 7rem);
@@ -657,4 +657,378 @@ button {
     justify-content: center;
     text-align: center;
   }
+}
+
+/* Graphite + rose esports theme */
+:root {
+  color: #f3f1f3;
+  background: #1c1c20;
+  --navy: #17171b;
+  --accent: #f05279;
+  --muted: #aaa6ad;
+  --line: #39373e;
+}
+
+body {
+  color: #f3f1f3;
+  background: #1c1c20;
+  font-family: "DM Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.brand,
+.landing-brand {
+  font-family: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+}
+
+.sidebar {
+  background: #17171b;
+}
+
+.workspace {
+  background: #222126;
+}
+
+.side-link:hover,
+.side-link.active {
+  background: #30252c;
+}
+
+.side-link.active .nav-icon,
+.nav-icon {
+  color: #f05279;
+}
+
+.main-area {
+  background: #1c1c20;
+}
+
+.topbar {
+  border-color: #37353b;
+  background: #202024;
+}
+
+.breadcrumb {
+  color: #aaa6ad;
+}
+
+.content {
+  color: #f3f1f3;
+}
+
+.page-heading p,
+.text-secondary {
+  color: #aaa6ad !important;
+}
+
+.btn-hyperion {
+  border-color: #f05279;
+  color: #1c1115;
+  background: #f05279;
+}
+
+.btn-hyperion:hover {
+  border-color: #ff7192;
+  color: #1c1115;
+  background: #ff7192;
+}
+
+.btn-outline-dark {
+  border-color: #55515a;
+  color: #f1edf0;
+}
+
+.btn-outline-dark:hover {
+  border-color: #f05279;
+  color: #fff;
+  background: #f05279;
+}
+
+.btn-outline-secondary {
+  border-color: #4e4b53;
+  color: #e7e3e7;
+}
+
+.btn-outline-secondary:hover {
+  border-color: #f05279;
+  color: #fff;
+  background: #f05279;
+}
+
+.hero {
+  background:
+    linear-gradient(90deg, rgba(27, 27, 31, 0.98) 0%, rgba(27, 27, 31, 0.91) 40%, rgba(27, 27, 31, 0.22) 100%),
+    url("/images/hyperion-arena-background.png") center right / cover no-repeat;
+  border: 1px solid #40323a;
+}
+
+.hero-emblem {
+  display: none;
+}
+
+.stat-card,
+.panel,
+.landing-feature {
+  border-color: #39373e;
+  color: #f3f1f3;
+  background: #26262b;
+  box-shadow: 0 9px 26px rgba(0, 0, 0, 0.15);
+}
+
+.panel-heading {
+  border-color: #3a383f;
+}
+
+.stat-icon,
+.empty-mark,
+.feature-symbol {
+  color: #ff7192;
+  border-color: #543340;
+  background: #39252e;
+}
+
+.stat-card small,
+.empty-state {
+  color: #aaa6ad;
+}
+
+.empty-state strong {
+  color: #f2edf0;
+}
+
+.text-button,
+.btn-link {
+  color: #ff7192;
+}
+
+.text-button:hover,
+.btn-link:hover {
+  color: #ff9aaf;
+}
+
+.badge.text-bg-info {
+  color: #241217 !important;
+  background: #f05279 !important;
+}
+
+.badge.text-bg-light {
+  color: #e9e5e8 !important;
+  background: #39373e !important;
+}
+
+.form-control,
+.form-select {
+  border-color: #49464f;
+  color: #f4f0f3;
+  background-color: #202024;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #f05279;
+  color: #fff;
+  background-color: #202024;
+  box-shadow: 0 0 0 0.2rem rgba(240, 82, 121, 0.18);
+}
+
+.form-control::placeholder {
+  color: #8e8991;
+}
+
+.table {
+  --bs-table-color: #f1edf0;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: #3a383f;
+  --bs-table-striped-color: #f1edf0;
+  --bs-table-hover-color: #fff;
+}
+
+.table th {
+  color: #bcb6be;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.list-group-item {
+  border-color: #3a383f;
+  color: #f1edf0;
+  background: transparent;
+}
+
+hr {
+  border-color: #46424a;
+  opacity: 0.8;
+}
+
+.landing-page {
+  color: #f3f1f3;
+  background: #1c1c20;
+}
+
+.landing-nav {
+  border-bottom: 1px solid #38353d;
+  background: #17171b;
+}
+
+.landing-hero {
+  min-height: 520px;
+  background: #202024;
+}
+
+.landing-hero-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(67%, 1040px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+  mask-image: linear-gradient(to right, transparent 0%, #000 23%);
+}
+
+.landing-copy {
+  max-width: 620px;
+}
+
+.landing-copy h1 span {
+  color: #ff7192;
+}
+
+.landing-intro {
+  color: #f3f1f3;
+}
+
+.landing-intro p,
+.landing-feature p {
+  color: #aaa6ad;
+}
+
+.landing-feature {
+  background: #26262b;
+}
+
+.landing-footer {
+  border-color: #39373e;
+  color: #aaa6ad;
+  background: #202024;
+}
+
+.alert-success {
+  border-color: #3c684e;
+  color: #c0efd0;
+  background: #21382a;
+}
+
+.alert-warning {
+  border-color: #725b36;
+  color: #f0d9a8;
+  background: #3a3020;
+}
+
+.alert-info {
+  border-color: #51404b;
+  color: #f0c4d0;
+  background: #33262d;
+}
+
+@media (max-width: 760px) {
+  .landing-hero {
+    min-height: 500px;
+  }
+
+  .landing-hero-art {
+    width: 100%;
+    opacity: 0.36;
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.25), #000 80%);
+  }
+
+  .landing-copy {
+    max-width: 100%;
+  }
+}
+
+.auth-screen {
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(240, 82, 121, 0.11), transparent 32%),
+    #1c1c20;
+}
+
+.auth-card {
+  border: 1px solid #39373e !important;
+  color: #f3f1f3;
+  background: #26262b;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28) !important;
+}
+
+.auth-card h1 {
+  color: #fff;
+  font-family: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+}
+
+.auth-card .form-label {
+  color: #e5e0e4;
+}
+
+.auth-card .alert-danger {
+  border-color: #763949;
+  color: #ffd4dd;
+  background: #42242e;
+}
+
+.hyperion-logo {
+  display: block;
+  width: 142px;
+  height: auto;
+}
+
+.landing-brand .hyperion-logo {
+  width: 178px;
+}
+
+.landing-footer .hyperion-logo {
+  width: 124px;
+}
+
+.auth-logo {
+  width: 164px;
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  .landing-brand .hyperion-logo {
+    width: 148px;
+  }
+}
+
+
+/* Final rose accents for legacy hero styles */
+.hero h2 span {
+  color: #ff7192;
+}
+
+.hero .btn-light {
+  border: 1px solid #f05279;
+  color: #21151a;
+  background: #f05279;
+}
+
+.hero .btn-light:hover {
+  border-color: #ff7192;
+  color: #21151a;
+  background: #ff7192;
+}
+
+.avatar {
+  border: 1px solid #543340;
+  color: #ff7192;
+  background: #39252e;
+}
+
+input[type='datetime-local'] {
+  color-scheme: dark;
 }

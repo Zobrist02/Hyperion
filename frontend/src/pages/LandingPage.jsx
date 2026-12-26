@@ -3,8 +3,7 @@ function LandingPage({ onLogin, onSignup }) {
     <main className="landing-page">
       <nav className="landing-nav">
         <a className="landing-brand" href="#top" aria-label="Hyperion home">
-          <span className="brand-mark">H</span>
-          <span>hyperion<span className="brand-dot">.</span></span>
+          <img className="hyperion-logo" src="/hyperion-logo.svg" alt="Hyperion" />
         </a>
         <div className="d-flex align-items-center gap-2">
           <button className="btn btn-outline-light btn-sm px-3" onClick={onLogin}>Log in</button>
@@ -22,7 +21,7 @@ function LandingPage({ onLogin, onSignup }) {
             <button className="btn btn-outline-light btn-lg" onClick={onLogin}>Log in</button>
           </div>
         </div>
-        <div className="landing-emblem" aria-hidden="true">H</div>
+        <img className="landing-hero-art" src="/images/hyperion-arena-background.png" alt="" />
       </section>
 
       <section className="landing-intro">
@@ -50,7 +49,7 @@ function LandingPage({ onLogin, onSignup }) {
       </section>
 
       <footer className="landing-footer">
-        <span>hyperion<span className="brand-dot">.</span></span>
+        <img className="hyperion-logo footer-logo" src="/hyperion-logo.svg" alt="Hyperion" />
         <span>Make every match count.</span>
         <button className="btn btn-link btn-sm" onClick={onLogin}>Already have an account? Log in</button>
       </footer>
@@ -59,3 +58,8 @@ function LandingPage({ onLogin, onSignup }) {
 }
 
 export default LandingPage;
+
+
+
+
+

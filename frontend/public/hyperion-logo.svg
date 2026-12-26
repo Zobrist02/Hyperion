@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="64" viewBox="0 0 276 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Hyperion</title>
+  <path d="M18 5.5h27L60 20v24L45 58.5H18L3 44V20L18 5.5Z" fill="#28262B" stroke="#F05279" stroke-width="2.5"/>
+  <path d="M20 18v28M44 18v28M20 32h10" stroke="#F4F1F3" stroke-width="5" stroke-linecap="square"/>
+  <path d="M30 32h14" stroke="#F05279" stroke-width="5" stroke-linecap="square"/>
+  <path d="m48 14 5 5-5 5" stroke="#F7A0B4" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <text x="76" y="43" fill="#F4F1F3" font-family="Space Grotesk, DM Sans, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-1.5">Hyperion<tspan fill="#F05279">.</tspan></text>
+</svg>
+

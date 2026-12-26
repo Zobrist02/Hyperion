@@ -229,8 +229,7 @@ function App() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <span className="brand-mark">H</span>
-          <span>hyperion<span className="brand-dot">.</span></span>
+          <img className="hyperion-logo" src="/hyperion-logo.svg" alt="Hyperion" />
         </div>
 
         <div className="workspace">
@@ -389,11 +388,12 @@ function AuthScreen({
   }
 
   return (
-    <main className="min-vh-100 d-flex align-items-center justify-content-center bg-light p-3">
+    <main className="auth-screen min-vh-100 d-flex align-items-center justify-content-center p-3">
       <section
-        className="card border-0 shadow-sm p-4"
+        className="card auth-card border-0 shadow-sm p-4"
         style={{ width: '100%', maxWidth: '460px' }}
       >
+        <img className="hyperion-logo auth-logo mb-3" src="/hyperion-logo.svg" alt="Hyperion" />
         <div className="eyebrow">WELCOME TO THE ARENA</div>
         <h1 className="h3 mt-2">
           {isSignup ? 'Create your account' : 'Sign in to Hyperion'}
@@ -527,6 +527,9 @@ function AuthScreen({
   );
 }
 export default App;
+
+
+
 
 
 
