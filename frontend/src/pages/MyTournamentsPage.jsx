@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { api } from '../api.js';
+
 function formatStartDate(value) {
   if (!value) return 'Date not set';
 
@@ -13,7 +16,32 @@ function formatStartDate(value) {
   });
 }
 
-function MyTournamentsPage({ tournaments }) {
+function MyTournamentsPage({ tournaments, onViewDetails, onLeave }) {
+  const [leavingId, setLeavingId] = useState(null);
+  const [error, setError] = useState('');
+
+  async function leaveTournament(tournament) {
+    const confirmed = window.confirm(
+      'Leave "' + tournament.title + '"?'
+    );
+
+    if (!confirmed) return;
+
+    setLeavingId(tournament.id);
+    setError('');
+
+    try {
+      await api('/api/v1/tournament/' + tournament.id + '/register', {
+        method: 'DELETE'
+      });
+      onLeave(tournament.id);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setLeavingId(null);
+    }
+  }
+
   return (
     <>
       <div className="page-heading">
@@ -23,6 +51,12 @@ function MyTournamentsPage({ tournaments }) {
           <p>Tournaments you have registered for.</p>
         </div>
       </div>
+
+      {error && (
+        <div className="alert alert-danger" role="alert">
+          Could not leave the tournament: {error}
+        </div>
+      )}
 
       {tournaments.length === 0 ? (
         <section className="panel">
@@ -49,8 +83,14 @@ function MyTournamentsPage({ tournaments }) {
                 </div>
 
                 <hr />
+                  {tournament.status === 'COMPLETED' && tournament.winnerUsername && (
+                    <div className="alert alert-success py-2 mt-2 mb-3">
+                      Winner: <strong>{tournament.winnerUsername}</strong>
+                    </div>
+                  )}
 
-                <dl className="small mb-0">
+
+                <dl className="small mb-3">
                   <div className="d-flex justify-content-between gap-3 mb-2">
                     <dt className="text-secondary fw-normal">Format</dt>
                     <dd className="mb-0 text-end">
@@ -70,6 +110,22 @@ function MyTournamentsPage({ tournaments }) {
                     </dd>
                   </div>
                 </dl>
+
+                <div className="d-flex gap-2">
+                  <button
+                    className="btn btn-outline-dark flex-fill"
+                    onClick={() => onViewDetails(tournament.id)}
+                  >
+                    View details
+                  </button>
+                  <button
+                    className="btn btn-outline-danger flex-fill"
+                    onClick={() => leaveTournament(tournament)}
+                    disabled={leavingId === tournament.id}
+                  >
+                    {leavingId === tournament.id ? 'Leaving…' : 'Leave'}
+                  </button>
+                </div>
               </article>
             </div>
           ))}
@@ -80,4 +136,3 @@ function MyTournamentsPage({ tournaments }) {
 }
 
 export default MyTournamentsPage;
-

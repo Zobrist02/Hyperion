@@ -4,7 +4,11 @@ import MyTournamentsPage from './pages/MyTournamentsPage.jsx';
 import MyMatchesPage from './pages/MyMatchesPage.jsx';
 import PlayerDashboard from './pages/PlayerDashboard.jsx';
 import OrganizerDashboard from './pages/OrganizerDashboard.jsx';
+import OrganizerTournamentsPage from './pages/OrganizerTournamentsPage.jsx';
+import OrganizerMatchConflictsPage from './pages/OrganizerMatchConflictsPage.jsx';
 import TournamentsPage from './pages/TournamentsPage.jsx';
+import TournamentDetailsPage from './pages/TournamentDetailsPage.jsx';
+import LandingPage from './pages/LandingPage.jsx';
 
 const playerNavigation = [
   { id: 'overview', label: 'Overview', icon: '⌂' },
@@ -16,11 +20,14 @@ const playerNavigation = [
 const organizerNavigation = [
   { id: 'overview', label: 'Overview', icon: '⌂' },
   { id: 'my-tournaments', label: 'My tournaments', icon: '▦' },
+  { id: 'match-conflicts', label: 'Match conflicts', icon: '!' },
   { id: 'tournaments', label: 'Browse tournaments', icon: '◈' }
 ];
 
 function App() {
   const [page, setPage] = useState('overview');
+  const [selectedTournamentId, setSelectedTournamentId] = useState(null);
+  const [detailsReturnPage, setDetailsReturnPage] = useState('tournaments');
   const [token, setToken] = useState(
     () => localStorage.getItem('hyperion.jwt')
   );
@@ -33,7 +40,7 @@ function App() {
   const [registeredTournaments, setRegisteredTournaments] = useState([]);
   const [registeredLoadError, setRegisteredLoadError] = useState('');
   const [loginError, setLoginError] = useState('');
-  const [authMode, setAuthMode] = useState('login');
+  const [authMode, setAuthMode] = useState('landing');
   const [authSuccess, setAuthSuccess] = useState('');
   const [initialUsername, setInitialUsername] = useState('');
 
@@ -43,7 +50,9 @@ function App() {
     : playerNavigation.filter(item =>
         item.id !== 'my-tournaments' || registeredTournaments.length > 0
       );
-  const currentPage = navigation.find(item => item.id === page) || navigation[0];
+  const currentPage = page === 'tournament-details'
+    ? { label: 'Tournament details' }
+    : navigation.find(item => item.id === page) || navigation[0];
 
   useEffect(() => {
     function handleExpiredSession() {
@@ -106,6 +115,22 @@ function App() {
     }
   }
 
+  function openTournamentDetails(tournamentId, returnPage) {
+    setSelectedTournamentId(tournamentId);
+    setDetailsReturnPage(returnPage);
+    setPage('tournament-details');
+  }
+
+  function handleTournamentLeft(tournamentId) {
+    const remaining = registeredTournaments.filter(
+      tournament => tournament.id !== tournamentId
+    );
+    setRegisteredTournaments(remaining);
+
+    if (remaining.length === 0) {
+      setPage('tournaments');
+    }
+  }
   async function handleLogin(username, password) {
     setLoginError('');
 
@@ -126,6 +151,7 @@ function App() {
       setToken(result.jwt);
       setProfileName(displayName);
       setRole(result.role);
+      setAuthSuccess('');
       setRegisteredTournaments([]);
       setRegisteredLoadError('');
       setPage('overview');
@@ -169,9 +195,20 @@ function App() {
     setToken(null);
     setProfileName(null);
     setRole(null);
+    setAuthSuccess('');
+    setAuthMode('landing');
     setRegisteredTournaments([]);
     setRegisteredLoadError('');
     setPage('overview');
+  }
+
+  if (!token && authMode === 'landing') {
+    return (
+      <LandingPage
+        onLogin={() => switchAuthMode('login')}
+        onSignup={() => switchAuthMode('signup')}
+      />
+    );
   }
 
   if (!token) {
@@ -259,6 +296,7 @@ function App() {
             <OrganizerDashboard
               onOpenTournaments={() => setPage('my-tournaments')}
               onBrowse={() => setPage('tournaments')}
+              onReviewMatches={() => setPage('match-conflicts')}
             />
           )}
 
@@ -266,6 +304,7 @@ function App() {
             <PlayerDashboard
               onBrowse={() => setPage('tournaments')}
               onMatches={() => setPage('my-matches')}
+              registeredTournamentIds={registeredTournaments.map(tournament => tournament.id)}
             />
           )}
 
@@ -276,19 +315,36 @@ function App() {
                 tournament => tournament.id
               )}
               onRegistered={refreshRegisteredTournaments}
+              onViewDetails={id => openTournamentDetails(id, 'tournaments')}
             />
           )}
 
           {page === 'my-tournaments' && isOrganizer && (
-            <PlaceholderPage
-              eyebrow="ORGANIZER WORKSPACE"
-              title="My tournaments"
-              description="Tournaments you organize will appear here."
-            />
+            <OrganizerTournamentsPage onViewDetails={id => openTournamentDetails(id, 'my-tournaments')} />
+          )}
+
+          {page === 'match-conflicts' && isOrganizer && (
+            <OrganizerMatchConflictsPage />
           )}
 
           {page === 'my-tournaments' && !isOrganizer && (
-            <MyTournamentsPage tournaments={registeredTournaments} />
+            <MyTournamentsPage
+              tournaments={registeredTournaments}
+              onViewDetails={id => openTournamentDetails(id, 'my-tournaments')}
+              onLeave={handleTournamentLeft}
+            />
+          )}
+
+          {page === 'tournament-details' && selectedTournamentId && (
+            <TournamentDetailsPage
+              tournamentId={selectedTournamentId}
+              canRegister={!isOrganizer}
+              isOrganizer={isOrganizer}
+              isRegistered={registeredTournaments.some(
+                tournament => tournament.id === selectedTournamentId
+              )}
+              onBack={() => setPage(detailsReturnPage)}
+            />
           )}
 
           {page === 'my-matches' && !isOrganizer && (
@@ -457,31 +513,25 @@ function AuthScreen({
             {isSignup ? 'Sign in' : 'Create an account'}
           </button>
         </p>
+        <div className="text-center mt-3">
+          <button
+            className="btn btn-link btn-sm p-0"
+            type="button"
+            onClick={() => onModeChange('landing')}
+          >
+            ← Back to homepage
+          </button>
+        </div>
       </section>
     </main>
   );
 }
-function PlaceholderPage({ eyebrow, title, description }) {
-  return (
-    <>
-      <div className="page-heading">
-        <div>
-          <div className="eyebrow">{eyebrow}</div>
-          <h1>{title}</h1>
-          <p>{description}</p>
-        </div>
-      </div>
-
-      <section className="panel">
-        <div className="empty-state">
-          <div className="empty-mark">H</div>
-          <strong>{title} is ready for the next step</strong>
-          <p>We’ll add its data and actions next.</p>
-        </div>
-      </section>
-    </>
-  );
-}
-
 export default App;
+
+
+
+
+
+
+
 

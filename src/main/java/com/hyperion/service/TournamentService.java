@@ -57,7 +57,8 @@ public class TournamentService {
                 saved.getFormat(),
                 saved.getCreatedAt(),
                 saved.getStartDate(),
-                saved.getStatus()
+                saved.getStatus(),
+                saved.getWinner() == null ? null : saved.getWinner().getUsername()
         );
     }
 
@@ -93,7 +94,8 @@ public class TournamentService {
                 tournament.getFormat(),
                 tournament.getCreatedAt(),
                 tournament.getStartDate(),
-                tournament.getStatus()
+                tournament.getStatus(),
+                tournament.getWinner() == null ? null : tournament.getWinner().getUsername()
         );
     }
 
@@ -110,7 +112,8 @@ public class TournamentService {
                         tournament.getFormat(),
                         tournament.getCreatedAt(),
                         tournament.getStartDate(),
-                        tournament.getStatus()
+                        tournament.getStatus(),
+                        tournament.getWinner() == null ? null : tournament.getWinner().getUsername()
                 ))
                 .toList();
     }
@@ -200,7 +203,8 @@ public class TournamentService {
                 tournament.getFormat(),
                 tournament.getCreatedAt(),
                 tournament.getStartDate(),
-                tournament.getStatus()
+                tournament.getStatus(),
+                tournament.getWinner() == null ? null : tournament.getWinner().getUsername()
         );
     }
 }

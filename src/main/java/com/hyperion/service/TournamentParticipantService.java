@@ -2,6 +2,8 @@ package com.hyperion.service;
 
 import com.hyperion.dto.TournamentParticipantResponseDto;
 import com.hyperion.dto.TournamentResponseDto;
+import com.hyperion.dto.TournamentRegisteredPlayerResponseDto;
+import com.hyperion.dto.TournamentStandingResponseDto;
 import com.hyperion.entity.Tournament;
 import com.hyperion.entity.TournamentParticipant;
 import com.hyperion.entity.User;
@@ -16,6 +18,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -70,6 +74,19 @@ public class TournamentParticipantService {
 
     @Transactional
     public boolean leaveTournament(Long tournamentId, User player) {
+        Tournament tournament = tournamentRepository.findById(tournamentId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Tournament not found"
+                ));
+
+        if (tournament.getStatus() == Status.ONGOING
+                || tournament.getStatus() == Status.COMPLETED) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "You cannot leave a tournament after it has started"
+            );
+        }
+
         TournamentParticipant registration =
                 participantRepository.findByTournamentIdAndPlayerId(
                         tournamentId,
@@ -85,6 +102,32 @@ public class TournamentParticipantService {
     }
 
     @Transactional(readOnly = true)
+    public List<TournamentRegisteredPlayerResponseDto> getRegisteredPlayers(
+            Long tournamentId,
+            User organizer
+    ) {
+        Tournament tournament = tournamentRepository.findById(tournamentId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Tournament not found"
+                ));
+
+        if (!tournament.getOrganizer().getId().equals(organizer.getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Only the tournament organizer can view its registered players"
+            );
+        }
+
+        return participantRepository.findByTournamentIdOrderByIdAsc(tournamentId)
+                .stream()
+                .map(participant -> new TournamentRegisteredPlayerResponseDto(
+                        participant.getPlayer().getId(),
+                        participant.getPlayer().getUsername(),
+                        participant.getJoinedAt()
+                ))
+                .toList();
+    }
+    @Transactional(readOnly = true)
     public List<TournamentResponseDto> getRegisteredTournaments(User player) {
         return participantRepository
                 .findByPlayer_IdOrderByJoinedAtDesc(player.getId())
@@ -99,7 +142,8 @@ public class TournamentParticipantService {
                         tournament.getFormat(),
                         tournament.getCreatedAt(),
                         tournament.getStartDate(),
-                        tournament.getStatus()
+                        tournament.getStatus(),
+                        tournament.getWinner() == null ? null : tournament.getWinner().getUsername()
                 ))
                 .toList();
     }
@@ -116,11 +160,60 @@ public class TournamentParticipantService {
                         tournament.getFormat(),
                         tournament.getCreatedAt(),
                         tournament.getStartDate(),
-                        tournament.getStatus()
+                        tournament.getStatus(),
+                        tournament.getWinner() == null ? null : tournament.getWinner().getUsername()
                 ))
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<TournamentStandingResponseDto> getTournamentStandings(Long tournamentId) {
+        tournamentRepository.findById(tournamentId)
+                .orElseThrow(() -> new TournamentNotFoundException(
+                        "Tournament with this id doesn't exist."
+                ));
+
+        List<TournamentParticipant> participants = new ArrayList<>(
+                participantRepository.findByTournamentIdOrderByIdAsc(tournamentId)
+        );
+        participants.sort(
+                Comparator.comparingInt(TournamentParticipant::getPoints).reversed()
+                        .thenComparing(
+                                Comparator.comparingInt(TournamentParticipant::getWins).reversed()
+                        )
+                        .thenComparingInt(TournamentParticipant::getLosses)
+                        .thenComparing(
+                                participant -> participant.getPlayer().getUsername(),
+                                String.CASE_INSENSITIVE_ORDER
+                        )
+        );
+
+        List<TournamentStandingResponseDto> standings = new ArrayList<>();
+        int previousPoints = Integer.MIN_VALUE;
+        int currentRank = 0;
+
+        for (int index = 0; index < participants.size(); index++) {
+            TournamentParticipant participant = participants.get(index);
+
+            if (participant.getPoints() != previousPoints) {
+                currentRank = index + 1;
+                previousPoints = participant.getPoints();
+            }
+
+            standings.add(new TournamentStandingResponseDto(
+                    currentRank,
+                    participant.getPlayer().getId(),
+                    participant.getPlayer().getUsername(),
+                    participant.getMatchesPlayed(),
+                    participant.getWins(),
+                    participant.getDraws(),
+                    participant.getLosses(),
+                    participant.getPoints()
+            ));
+        }
+
+        return standings;
+    }
     @Transactional(readOnly = true)
     public TournamentResponseDto getTournament(Long id) {
         Tournament tournament = tournamentRepository.findById(id)
@@ -137,7 +230,12 @@ public class TournamentParticipantService {
                 tournament.getFormat(),
                 tournament.getCreatedAt(),
                 tournament.getStartDate(),
-                tournament.getStatus()
+                tournament.getStatus(),
+                tournament.getWinner() == null ? null : tournament.getWinner().getUsername()
         );
     }
 }
+
+
+
+

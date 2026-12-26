@@ -19,7 +19,8 @@ function formatStartDate(value) {
 function TournamentsPage({
   canRegister,
   registeredTournamentIds,
-  onRegistered
+  onRegistered,
+  onViewDetails
 }) {
   const [tournaments, setTournaments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -151,6 +152,7 @@ function TournamentsPage({
                 canRegister={canRegister}
                 isRegistering={registeringId === tournament.id}
                 onRegister={() => registerForTournament(tournament.id)}
+                onViewDetails={() => onViewDetails(tournament.id)}
               />
             </div>
           ))}
@@ -164,13 +166,14 @@ function TournamentCard({
   tournament,
   canRegister,
   isRegistering,
-  onRegister
+  onRegister,
+  onViewDetails
 }) {
   return (
     <article className="panel h-100">
       <div className="d-flex justify-content-between align-items-start gap-3">
         <div>
-          <div className="eyebrow">{tournament.game}</div>
+          <div className="eyebrow">{tournament.game} · Tournament #{tournament.id}</div>
           <h2 className="h5 mt-2 mb-0">{tournament.title}</h2>
         </div>
 
@@ -180,6 +183,10 @@ function TournamentCard({
       </div>
 
       <hr />
+
+      {tournament.status === 'COMPLETED' && tournament.winnerUsername && (
+        <div className="alert alert-success py-2 mt-2 mb-3">Winner: <strong>{tournament.winnerUsername}</strong></div>
+      )}
 
       <dl className="small mb-0">
         <div className="d-flex justify-content-between gap-3 mb-2">
@@ -202,18 +209,28 @@ function TournamentCard({
         </div>
       </dl>
 
-      {canRegister && (
+      <div className="d-flex gap-2 mt-3">
         <button
-          className="btn btn-hyperion w-100 mt-3"
-          onClick={onRegister}
-          disabled={isRegistering}
+          className="btn btn-outline-dark flex-fill"
+          onClick={onViewDetails}
         >
-          {isRegistering ? 'Registering…' : 'Register'}
+          View details
         </button>
-      )}
+        {canRegister && (
+          <button
+            className="btn btn-hyperion flex-fill"
+            onClick={onRegister}
+            disabled={isRegistering}
+          >
+            {isRegistering ? 'Registering…' : 'Register'}
+          </button>
+        )}
+      </div>
     </article>
   );
 }
 
 export default TournamentsPage;
+
+
 

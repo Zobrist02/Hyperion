@@ -22,4 +22,5 @@ public class TournamentResponseDto {
     private LocalDateTime createdAt;
     private LocalDateTime startDate;
     private Status status;
+    private String winnerUsername;
 }

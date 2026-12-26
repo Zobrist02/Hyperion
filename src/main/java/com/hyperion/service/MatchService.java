@@ -92,6 +92,17 @@ public class MatchService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<MatchResponseDto> getConflictingMatchesForOrganizer(User organizer) {
+        return matchRepository
+                .findByTournament_Organizer_IdAndStatusOrderByTournament_IdAscRoundNumberAsc(
+                        organizer.getId(),
+                        MatchStatus.CONFLICT
+                )
+                .stream()
+                .map(MatchResponseDto::new)
+                .toList();
+    }
     @Transactional
     public MatchResponseDto resolveConflictingMatch(
             Long matchId,

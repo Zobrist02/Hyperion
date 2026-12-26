@@ -47,6 +47,14 @@ public class MatchController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/organizer/conflicts")
+    public ResponseEntity<List<MatchResponseDto>> getOrganizerConflicts(
+            @AuthenticationPrincipal User organizer
+    ) {
+        return ResponseEntity.ok(
+                matchService.getConflictingMatchesForOrganizer(organizer)
+        );
+    }
     @PutMapping("/{matchId}/final-result")
     public ResponseEntity<MatchResponseDto> resolveConflictingMatch(
             @PathVariable Long matchId,

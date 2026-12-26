@@ -23,6 +23,11 @@ public interface TournamentMatchRepository extends JpaRepository<TournamentMatch
     @Query("SELECT m FROM TournamentMatch m WHERE m.id = :matchId")
     Optional<TournamentMatch> findByIdForUpdate(@Param("matchId") Long matchId);
 
+    List<TournamentMatch>
+    findByTournament_Organizer_IdAndStatusOrderByTournament_IdAscRoundNumberAsc(
+            Long organizerId,
+            MatchStatus status
+    );
     boolean existsByTournament_IdAndStatusNot(
             Long tournamentId,
             MatchStatus status

@@ -20,4 +20,6 @@ public interface TournamentParticipantRepository extends JpaRepository<Tournamen
     List<TournamentParticipant> findByPlayer_IdOrderByJoinedAtDesc(Long playerId);
 
     List<TournamentParticipant> findByTournamentIdOrderByIdAsc(Long tournamentId);
+
+    List<TournamentParticipant> findByTournamentIdOrderByPointsDescWinsDescLossesAscPlayer_UsernameAsc(Long tournamentId);
 }

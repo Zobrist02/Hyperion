@@ -2,6 +2,8 @@ package com.hyperion.controller;
 
 import com.hyperion.dto.TournamentParticipantResponseDto;
 import com.hyperion.dto.TournamentResponseDto;
+import com.hyperion.dto.TournamentRegisteredPlayerResponseDto;
+import com.hyperion.dto.TournamentStandingResponseDto;
 import com.hyperion.entity.User;
 import com.hyperion.service.TournamentParticipantService;
 import com.hyperion.service.TournamentService;
@@ -60,6 +62,24 @@ public class TournamentParticipantController {
                 participantService.getRegisteredTournaments(player)
         );
     }
+    @GetMapping("/{id}/participants")
+    public ResponseEntity<List<TournamentRegisteredPlayerResponseDto>> getRegisteredPlayers(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User organizer
+    ) {
+        return ResponseEntity.ok(
+                participantService.getRegisteredPlayers(id, organizer)
+        );
+    }
+
+    @GetMapping("/{id}/standings")
+    public ResponseEntity<List<TournamentStandingResponseDto>> getTournamentStandings(
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(
+                participantService.getTournamentStandings(id)
+        );
+    }
     @GetMapping("/{id}")
     public ResponseEntity<TournamentResponseDto> getTournament(
             @PathVariable Long id
@@ -67,3 +87,5 @@ public class TournamentParticipantController {
         return ResponseEntity.ok(participantService.getTournament(id));
     }
 }
+
+
