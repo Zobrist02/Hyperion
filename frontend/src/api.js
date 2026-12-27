@@ -6,15 +6,14 @@ const SESSION_KEYS = [
     'hyperion.role'
 ];
 
-export async function api(path, options = {}) {
+let refreshInFlight = null;
+
+async function request(path, options, token) {
     const headers = {
         Accept: 'application/json'
     };
 
-    const token = localStorage.getItem(TOKEN_KEY);
-    const isAuthenticatedRequest = Boolean(token && options.auth !== false);
-
-    if (isAuthenticatedRequest) {
+    if (token && options.auth !== false) {
         headers.Authorization = 'Bearer ' + token;
     }
 
@@ -22,26 +21,79 @@ export async function api(path, options = {}) {
         headers['Content-Type'] = 'application/json';
     }
 
-    const response = await fetch(path, {
+    return fetch(path, {
         method: options.method || 'GET',
         headers,
+        credentials: 'include',
         body: options.body === undefined
             ? undefined
             : JSON.stringify(options.body)
     });
+}
 
-    if (!response.ok) {
-        let message = 'Request failed (' + response.status + ')';
+async function errorMessage(response) {
+    const data = await response.json().catch(() => null);
+    return data?.error || data?.message || 'Request failed (' + response.status + ')';
+}
 
-        const data = await response.json().catch(() => null);
-        message = data?.error || data?.message || message;
+async function refreshAccessToken() {
+    if (!refreshInFlight) {
+        refreshInFlight = (async () => {
+            const response = await fetch('/auth/refresh', {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                credentials: 'include'
+            });
 
-        if (response.status === 401 && isAuthenticatedRequest) {
-            SESSION_KEYS.forEach(key => localStorage.removeItem(key));
-            window.dispatchEvent(new Event('hyperion:session-expired'));
+            if (!response.ok) {
+                const error = new Error(await errorMessage(response));
+                error.status = response.status;
+                throw error;
+            }
+
+            const data = await response.json();
+            localStorage.setItem(TOKEN_KEY, data.jwt);
+            return data.jwt;
+        })();
+    }
+
+    try {
+        return await refreshInFlight;
+    } finally {
+        refreshInFlight = null;
+    }
+}
+
+function clearSession() {
+    SESSION_KEYS.forEach(key => localStorage.removeItem(key));
+    window.dispatchEvent(new Event('hyperion:session-expired'));
+}
+
+export async function api(path, options = {}) {
+    const token = localStorage.getItem(TOKEN_KEY);
+    const isAuthenticatedRequest = Boolean(token && options.auth !== false);
+
+    let response = await request(path, options, token);
+
+    if (response.status === 401 && isAuthenticatedRequest) {
+        let refreshedToken;
+
+        try {
+            refreshedToken = await refreshAccessToken();
+        } catch (error) {
+            if (error.status === 401) {
+                clearSession();
+                throw new Error('Your session has expired. Please sign in again.', { cause: error });
+            }
+
+            throw error;
         }
 
-        throw new Error(message);
+        response = await request(path, options, refreshedToken);
+    }
+
+    if (!response.ok) {
+        throw new Error(await errorMessage(response));
     }
 
     if (response.status === 204) {

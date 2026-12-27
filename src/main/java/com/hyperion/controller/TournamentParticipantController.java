@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,6 +27,7 @@ public class TournamentParticipantController {
 
     private final TournamentService tournamentService;
 
+    @PreAuthorize("hasRole('PLAYER')")
     @PostMapping("/{id}/register")
     public ResponseEntity<TournamentParticipantResponseDto> registerTournament(
             @PathVariable Long id,
@@ -37,6 +39,7 @@ public class TournamentParticipantController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @PreAuthorize("hasRole('PLAYER')")
     @DeleteMapping("/{id}/register")
     public ResponseEntity<Void> leaveTournament(
             @PathVariable Long id,
@@ -54,6 +57,7 @@ public class TournamentParticipantController {
         return ResponseEntity.ok(participantService.getOpenTournaments());
     }
 
+    @PreAuthorize("hasRole('PLAYER')")
     @GetMapping("/registered")
     public ResponseEntity<List<TournamentResponseDto>> getRegisteredTournaments(
             @AuthenticationPrincipal User player
@@ -62,6 +66,7 @@ public class TournamentParticipantController {
                 participantService.getRegisteredTournaments(player)
         );
     }
+    @PreAuthorize("hasRole('ORGANIZER')")
     @GetMapping("/{id}/participants")
     public ResponseEntity<List<TournamentRegisteredPlayerResponseDto>> getRegisteredPlayers(
             @PathVariable Long id,

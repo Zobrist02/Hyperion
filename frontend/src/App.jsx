@@ -186,20 +186,26 @@ function App() {
     setLoginError('');
     setAuthSuccess('');
   }
-  function handleLogout() {
-    localStorage.removeItem('hyperion.jwt');
-    localStorage.removeItem('hyperion.userId');
-    localStorage.removeItem('hyperion.name');
-    localStorage.removeItem('hyperion.role');
+  async function handleLogout() {
+    try {
+      await api('/auth/logout', { method: 'POST', auth: false });
+    } catch (error) {
+      console.warn('Could not revoke the refresh session during logout.', error);
+    } finally {
+      localStorage.removeItem('hyperion.jwt');
+      localStorage.removeItem('hyperion.userId');
+      localStorage.removeItem('hyperion.name');
+      localStorage.removeItem('hyperion.role');
 
-    setToken(null);
-    setProfileName(null);
-    setRole(null);
-    setAuthSuccess('');
-    setAuthMode('landing');
-    setRegisteredTournaments([]);
-    setRegisteredLoadError('');
-    setPage('overview');
+      setToken(null);
+      setProfileName(null);
+      setRole(null);
+      setAuthSuccess('');
+      setAuthMode('landing');
+      setRegisteredTournaments([]);
+      setRegisteredLoadError('');
+      setPage('overview');
+    }
   }
 
   if (!token && authMode === 'landing') {

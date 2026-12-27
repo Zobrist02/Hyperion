@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,6 +23,7 @@ public class MatchController {
 
     private final MatchService matchService;
 
+    @PreAuthorize("hasRole('PLAYER')")
     @GetMapping
     public ResponseEntity<List<MatchResponseDto>> getMyMatches(
             @AuthenticationPrincipal User player
@@ -32,6 +34,7 @@ public class MatchController {
         return ResponseEntity.ok(matches);
     }
 
+    @PreAuthorize("hasRole('PLAYER')")
     @PutMapping("/{matchId}/result")
     public ResponseEntity<MatchResponseDto> updateMyResult(
             @PathVariable Long matchId,
@@ -47,6 +50,7 @@ public class MatchController {
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('ORGANIZER')")
     @GetMapping("/organizer/conflicts")
     public ResponseEntity<List<MatchResponseDto>> getOrganizerConflicts(
             @AuthenticationPrincipal User organizer
@@ -55,6 +59,7 @@ public class MatchController {
                 matchService.getConflictingMatchesForOrganizer(organizer)
         );
     }
+    @PreAuthorize("hasRole('ORGANIZER')")
     @PutMapping("/{matchId}/final-result")
     public ResponseEntity<MatchResponseDto> resolveConflictingMatch(
             @PathVariable Long matchId,

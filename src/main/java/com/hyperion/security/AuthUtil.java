@@ -17,17 +17,21 @@ public class AuthUtil {
     @Value("${jwt.secretKey}")
     private String jwtSecret;
 
-    private SecretKey getSecretKey(){
+    @Value("${jwt.access-token-ttl-ms}")
+    private long accessTokenTtlMillis;
+
+    private SecretKey getSecretKey() {
         return Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generateAccessToken(User user){
+    public String generateAccessToken(User user) {
+        long now = System.currentTimeMillis();
 
         return Jwts.builder()
                 .subject(user.getUsername())
                 .claim("userId", user.getId().toString())
-                .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + 1000*60*10))
+                .issuedAt(new Date(now))
+                .expiration(new Date(now + accessTokenTtlMillis))
                 .signWith(getSecretKey())
                 .compact();
     }
