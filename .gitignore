@@ -36,6 +36,7 @@ build/
 .maven-home/
 
 # Local environment files
+.env
 .env.*
 !.env.example
 
